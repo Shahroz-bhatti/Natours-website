@@ -1,0 +1,33 @@
+@mixin clearfix {
+    &::after{
+        content: "";
+        display: table;
+        clear: both;
+    }
+}
+@mixin absCenter{
+    position: absolute;
+    top: 50%;
+    left: 50%;transform: translate(-50%, -50%);
+}
+
+@mixin respond-phone{
+     @media(max-width: 600px ) { @content };
+}
+
+@mixin respond($breakpoints) {
+        @if $breakpoints  == phone {
+    @media(max-width: 600px ) { @content };
+    }
+        @if $breakpoints  == tab-port {
+    @media(max-width: 900px ) { @content };
+    }
+        @if $breakpoints  == tab-land {
+    @media(max-width: 100px ) { @content };
+    }
+        @if $breakpoints  == big-desktop {
+    @media(min-width: 1800px ) { @content };
+
+    }
+}
+ 
